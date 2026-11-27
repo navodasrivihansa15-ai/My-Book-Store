@@ -1,5 +1,29 @@
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const electron = require('electron');
 const path = require('path');
+const fs = require('fs');
+
+// Auto-recovery: If Electron was launched with ELECTRON_RUN_AS_NODE=1 (e.g. from IDE terminal / subshell),
+// require('electron') returns the executable path string rather than the Electron APIs object.
+// We strip the variable and respawn as a true Electron GUI application.
+if (typeof electron === 'string' || !electron.app) {
+  const { spawn } = require('child_process');
+  const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  const electronExe = typeof electron === 'string' ? electron : require('electron');
+  const appRoot = path.join(__dirname, '..');
+  const rawArgs = process.argv.slice(2);
+  const childArgs = rawArgs.length > 0 ? rawArgs : [appRoot];
+
+  const child = spawn(electronExe, childArgs, {
+    env,
+    stdio: 'inherit',
+    windowsHide: false
+  });
+  child.on('close', (code) => process.exit(code || 0));
+  return;
+}
+
+const { app, BrowserWindow, ipcMain, shell } = electron;
 
 // Prevent multiple instances of POS from running concurrently
 const gotTheLock = app.requestSingleInstanceLock();
@@ -18,7 +42,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 700,
     title: 'Alexandria Books POS',
-    icon: iconPath, // Sets the app & taskbar icon
+    icon: fs.existsSync(iconPath) ? iconPath : undefined,
     backgroundColor: '#0f172a',
     autoHideMenuBar: true,
     webPreferences: {
@@ -36,6 +60,13 @@ function createWindow() {
     mainWindow.show();
   });
 
+  // Safety fallback: Ensure window is shown even if ready-to-show is delayed
+  setTimeout(() => {
+    if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) {
+      mainWindow.show();
+    }
+  }, 2500);
+
   // Handle external links safely in system browser
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('http:') || url.startsWith('https:')) {
@@ -44,11 +75,32 @@ function createWindow() {
     return { action: 'deny' };
   });
 
+  const distIndexPath = path.join(__dirname, '../dist/index.html');
+
   if (isDev) {
     const devUrl = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5173';
-    mainWindow.loadURL(devUrl);
+    mainWindow.loadURL(devUrl).catch((err) => {
+      console.warn(`[Electron] Could not connect to dev server at ${devUrl} (${err.message})`);
+      if (fs.existsSync(distIndexPath)) {
+        console.log('[Electron] Loading local dist/index.html build fallback...');
+        mainWindow.loadFile(distIndexPath);
+      } else {
+        mainWindow.show();
+      }
+    });
+
+    // Fallback if dev server connection drops or fails to load
+    mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription, validatedURL) => {
+      console.warn(`[Electron] did-fail-load: ${validatedURL} (${errorDescription})`);
+      if (validatedURL.startsWith('http') && fs.existsSync(distIndexPath)) {
+        console.log('[Electron] Falling back to local dist/index.html...');
+        mainWindow.loadFile(distIndexPath);
+      } else if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.show();
+      }
+    });
   } else {
-    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    mainWindow.loadFile(distIndexPath);
   }
 
   mainWindow.on('closed', () => {
@@ -126,7 +178,6 @@ function registerIpcHandlers() {
   });
 
   // 3. Silent Print arbitrary HTML in a background offscreen window
-  // (Leaves cashier screen untouched without any flicker or page disturbance)
   ipcMain.handle('print:receiptHtml', async (event, { html, options = {} }) => {
     return new Promise((resolve) => {
       let printWindow = new BrowserWindow({

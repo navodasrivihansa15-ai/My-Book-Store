@@ -28,3 +28,5 @@ dist-ssr
 release/
 dist_electron/
 *.exe
+
+dev-dist/
