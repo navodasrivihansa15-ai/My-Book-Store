@@ -37,74 +37,74 @@ export default function AdminDashboard() {
         </div>
 
         {/* Mobile Navigation */}
-        <div className="flex overflow-x-auto whitespace-nowrap hide-scrollbar space-x-3 pb-2 md:hidden w-full items-center">
-          <button onClick={() => setActiveTab('inventory')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'inventory' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+        <div className="flex overflow-x-auto whitespace-nowrap hide-scrollbar space-x-2 pb-2 md:hidden w-full items-center">
+          <button onClick={() => setActiveTab('inventory')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'inventory' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <Plus size={16} /> Inventory
           </button>
-          <button onClick={() => setActiveTab('orders')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'orders' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+          <button onClick={() => setActiveTab('orders')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'orders' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <Package size={16} /> Orders
           </button>
-          <Link to="/admin/pos" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 bg-white border border-gray-200 text-theme-medium hover:text-theme-deep">
+          <Link to="/admin/pos" className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:text-theme-deep hover:border-slate-300">
             <ShoppingCart size={16} /> Launch POS
           </Link>
           {['OWNER', 'ADMIN'].includes(userRole) && (
-            <Link to="/admin/users" className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 bg-white border border-gray-200 text-theme-medium hover:text-theme-deep">
+            <Link to="/admin/users" className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:text-theme-deep hover:border-slate-300">
               <Shield size={16} /> Manage Users
             </Link>
           )}
           {userRole === 'OWNER' && (
-            <button onClick={() => setActiveTab('vault')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'vault' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+            <button onClick={() => setActiveTab('vault')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'vault' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
               <ShieldCheck size={16} /> Staff Vault
             </button>
           )}
-          <button onClick={() => setActiveTab('banners')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'banners' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+          <button onClick={() => setActiveTab('banners')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'banners' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <ImageIcon size={16} /> Banners
           </button>
-          <button onClick={() => setActiveTab('store')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'store' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+          <button onClick={() => setActiveTab('store')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'store' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <Settings size={16} /> Store
           </button>
-          <button onClick={() => setActiveTab('shipping')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'shipping' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+          <button onClick={() => setActiveTab('shipping')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'shipping' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <Truck size={16} /> Shipping
           </button>
           {['OWNER', 'ADMIN'].includes(userRole) && (
-            <button onClick={() => setActiveTab('database')} className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'database' ? 'bg-theme-deep text-white shadow-md' : 'bg-white border border-gray-200 text-theme-medium'}`}>
+            <button onClick={() => setActiveTab('database')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'database' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
               <Database size={16} /> Database
             </button>
           )}
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex mx-auto w-fit bg-slate-50 p-1 rounded-lg border border-slate-200 shadow-sm overflow-x-auto hide-scrollbar">
-          <button onClick={() => setActiveTab('inventory')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'inventory' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+        <div className="hidden md:flex mx-auto w-fit bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/90 shadow-[0_4px_20px_rgba(10,25,49,0.06)] overflow-x-auto hide-scrollbar gap-1">
+          <button onClick={() => setActiveTab('inventory')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'inventory' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <Plus size={18} /> Inventory
           </button>
-          <button onClick={() => setActiveTab('orders')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'orders' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+          <button onClick={() => setActiveTab('orders')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'orders' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <Package size={18} /> Orders
           </button>
-          <Link to="/admin/pos" className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer text-theme-medium hover:text-theme-deep">
+          <Link to="/admin/pos" className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer text-slate-600 hover:text-theme-deep hover:bg-slate-100/80">
             <ShoppingCart size={18} /> Launch POS
           </Link>
           {['OWNER', 'ADMIN'].includes(userRole) && (
-            <Link to="/admin/users" className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer text-theme-medium hover:text-theme-deep">
+            <Link to="/admin/users" className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer text-slate-600 hover:text-theme-deep hover:bg-slate-100/80">
               <Shield size={18} /> Manage Users
             </Link>
           )}
           {userRole === 'OWNER' && (
-            <button onClick={() => setActiveTab('vault')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'vault' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+            <button onClick={() => setActiveTab('vault')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'vault' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
               <ShieldCheck size={18} /> Staff Vault
             </button>
           )}
-          <button onClick={() => setActiveTab('banners')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'banners' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+          <button onClick={() => setActiveTab('banners')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'banners' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <ImageIcon size={18} /> Banners
           </button>
-          <button onClick={() => setActiveTab('store')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'store' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+          <button onClick={() => setActiveTab('store')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'store' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <Settings size={18} /> Store
           </button>
-          <button onClick={() => setActiveTab('shipping')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'shipping' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+          <button onClick={() => setActiveTab('shipping')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'shipping' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <Truck size={18} /> Shipping
           </button>
           {['OWNER', 'ADMIN'].includes(userRole) && (
-            <button onClick={() => setActiveTab('database')} className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'database' ? 'bg-theme-deep text-theme-bg shadow' : 'text-theme-medium hover:text-theme-deep'}`}>
+            <button onClick={() => setActiveTab('database')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'database' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
               <Database size={18} /> Database
             </button>
           )}
@@ -419,7 +419,7 @@ function InventoryManagement({ currentUser }) {
       )}
 
       {/* ADD BOOK SECTION */}
-      <div className="bg-slate-50 border border-slate-200 p-8 rounded-xl shadow-md">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-6">Add New Book</h2>
         <form onSubmit={handleAddBook} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
@@ -510,7 +510,7 @@ function InventoryManagement({ currentUser }) {
       </div>
 
       {/* INVENTORY LIST & SEARCH */}
-      <div className="bg-slate-50 border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)] overflow-hidden">
         <div className="p-4 md:p-6 border-b border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-50 gap-4 md:gap-0">
           <h2 className="text-xl font-bold text-brand-blue">Inventory</h2>
           <div className="relative w-full md:w-auto">
@@ -861,7 +861,7 @@ function BannerManagement() {
 
   return (
     <div className="space-y-8">
-      <div className="bg-slate-50 border border-slate-200 p-8 rounded-xl shadow-md">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-6">Upload New Ad Campaign</h2>
         <form onSubmit={handleAddBanner} className="flex flex-col lg:flex-row gap-8">
           <div className="flex-grow space-y-4 lg:w-1/2">
@@ -1619,8 +1619,8 @@ function OrderManagement({ currentUser }) {
   const filteredOrders = statusFilter === 'All' ? orders : orders.filter(o => o.order_status === statusFilter);
 
   return (
-    <div className="bg-slate-50 border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-      <div className="p-4 md:p-6 border-b border-gray-200 bg-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)] overflow-hidden">
+      <div className="p-4 md:p-6 border-b border-gray-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <h2 className="text-xl font-bold text-brand-blue">Order History</h2>
         <select 
           value={statusFilter}
@@ -1803,7 +1803,7 @@ function AdminPaymentSettings() {
       )}
 
       {/* QR Code Section */}
-      <div className="bg-slate-50 border border-slate-200 p-8 rounded-xl shadow-md">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-4 border-b border-gray-200 pb-2">QR Code Payment Configuration</h2>
         <div className="flex flex-col md:flex-row gap-6 items-start">
           <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex-shrink-0 relative overflow-hidden">
@@ -1826,7 +1826,7 @@ function AdminPaymentSettings() {
       </div>
 
       {/* Add Bank Account Form */}
-      <div className="bg-slate-50 border border-slate-200 p-8 rounded-xl shadow-md">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-6 border-b border-gray-200 pb-2">Add New Bank Account</h2>
         <form onSubmit={handleAddBankAccount} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input required type="text" placeholder="Bank Name (e.g. Commercial Bank)" value={formData.bank_name} onChange={e => setFormData({ ...formData, bank_name: e.target.value })} className="w-full bg-white border border-slate-300 focus:bg-white px-4 py-2.5 rounded focus:outline-none focus:ring-2 focus:ring-theme-medium transition-colors" />
@@ -1842,8 +1842,8 @@ function AdminPaymentSettings() {
       </div>
 
       {/* Bank Accounts List */}
-      <div className="bg-slate-50 border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 md:p-6 border-b border-gray-200 bg-gray-50"><h2 className="text-xl font-bold text-brand-blue">Configured Bank Accounts</h2></div>
+      <div className="bg-white border border-slate-200/90 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)] overflow-hidden">
+        <div className="p-4 md:p-6 border-b border-gray-200 bg-slate-50/80"><h2 className="text-xl font-bold text-brand-blue">Configured Bank Accounts</h2></div>
 
         {/* Desktop Table */}
         <div className="hidden md:block overflow-x-auto">
@@ -1994,7 +1994,7 @@ function StoreSettings() {
         </div>
       )}
 
-      <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-6 border-b border-gray-200 pb-2">Store Information</h2>
         <form onSubmit={handleSave} className="space-y-4">
           <div>
@@ -2025,7 +2025,7 @@ function StoreSettings() {
         </form>
       </div>
 
-      <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm">
+      <div className="bg-white border border-slate-200/90 p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)]">
         <h2 className="text-xl font-bold text-brand-blue mb-6 border-b border-gray-200 pb-2">Order ID Configuration</h2>
         <form onSubmit={async (e) => {
           e.preventDefault();
@@ -2117,8 +2117,8 @@ function ShippingSettings() {
   if (loading) return <div className="text-center py-10">Loading shipping settings...</div>;
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-      <div className="p-4 md:p-6 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+    <div className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(10,25,49,0.06)] border border-slate-200/90 overflow-hidden">
+      <div className="p-4 md:p-6 border-b border-gray-200 bg-slate-50/80 flex justify-between items-center">
         <h2 className="text-xl font-bold text-brand-blue">Shipping Rates Configuration</h2>
       </div>
       

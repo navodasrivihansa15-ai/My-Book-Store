@@ -174,10 +174,10 @@ export default function MobileExplorePage() {
 
   return (
     // Uses 100dvh to perfectly fit the mobile screen (ignores browser address bar changes)
-    <div className="flex flex-col bg-gray-50 md:hidden" style={{ height: '100dvh' }}>
+    <div className="flex flex-col bg-theme-bg md:hidden" style={{ height: '100dvh' }}>
       
       {/* FIXED HEADER SECTION */}
-      <div className="bg-white px-4 pt-6 pb-3 shadow-sm shrink-0">
+      <div className="bg-white/95 backdrop-blur-md px-4 pt-6 pb-3 border-b border-slate-200/90 shadow-sm shrink-0">
         <h1 className="text-2xl font-bold text-gray-900 mb-4">Explore</h1>
         
         {/* Search Bar */}
@@ -195,11 +195,11 @@ export default function MobileExplorePage() {
         </div>
 
         {/* 3-WAY TABS (Grid layout for equal width, stacked icon/text to fit mobile) */}
-        <div className="grid grid-cols-3 gap-1 bg-gray-100 p-1 rounded-xl">
+        <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/60">
           <button
             onClick={() => setActiveTab('AUTHORS')}
             className={`flex flex-col items-center justify-center py-2 rounded-lg transition-all ${
-              activeTab === 'AUTHORS' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              activeTab === 'AUTHORS' ? 'bg-white text-blue-600 shadow-sm font-bold' : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             <Users className="w-5 h-5 mb-1"/>
@@ -209,7 +209,7 @@ export default function MobileExplorePage() {
           <button
             onClick={() => setActiveTab('TRANSLATORS')}
             className={`flex flex-col items-center justify-center py-2 rounded-lg transition-all ${
-              activeTab === 'TRANSLATORS' ? 'bg-white text-purple-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              activeTab === 'TRANSLATORS' ? 'bg-white text-purple-600 shadow-sm font-bold' : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             <PenTool className="w-5 h-5 mb-1"/>
@@ -219,7 +219,7 @@ export default function MobileExplorePage() {
           <button
             onClick={() => setActiveTab('PUBLISHERS')}
             className={`flex flex-col items-center justify-center py-2 rounded-lg transition-all ${
-              activeTab === 'PUBLISHERS' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              activeTab === 'PUBLISHERS' ? 'bg-white text-emerald-600 shadow-sm font-bold' : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             <Building className="w-5 h-5 mb-1"/>
@@ -246,7 +246,7 @@ export default function MobileExplorePage() {
                   activeTab === 'TRANSLATORS' ? `/translator/${encodeURIComponent(item.name)}` :
                   `/publishers/${encodeURIComponent(item.name)}`
                 )}
-                className="bg-white border border-gray-100 p-3 rounded-xl shadow-sm flex items-center justify-between active:scale-[0.98] active:bg-gray-50 transition-all cursor-pointer w-full max-w-full overflow-hidden"
+                className="bg-white border border-slate-200/90 p-3.5 rounded-xl shadow-[0_2px_12px_rgba(10,25,49,0.05)] flex items-center justify-between active:scale-[0.98] active:bg-slate-50 transition-all cursor-pointer w-full max-w-full overflow-hidden hover:border-theme-medium/40"
               >
                 {/* min-w-0 allows the flex child to shrink properly instead of overflowing */}
                 <div className="flex items-center gap-3 flex-1 min-w-0">

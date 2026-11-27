@@ -55,7 +55,7 @@ export default function Authors() {
   return (
     <div className="space-y-8 animate-fade-in relative z-10">
       {/* HEADER */}
-      <div className="w-full text-center py-16 bg-theme-bg/60 backdrop-blur-lg rounded-2xl border border-white/20 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
+      <div className="w-full text-center py-16 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_rgba(10,25,49,0.06)]">
         <h2 className="text-4xl font-serif font-bold text-theme-darkest mb-4 drop-shadow-sm">
           {selectedPerson ? `Books by ${selectedPerson.name_en}` : 'Authors & Translators'}
         </h2>
@@ -74,7 +74,7 @@ export default function Authors() {
             className={`px-5 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${
               selectedLetter === 'All' 
                 ? 'bg-theme-deep text-white shadow-md' 
-                : 'bg-white text-theme-medium hover:bg-theme-light/30 border border-slate-200'
+                : 'bg-white text-theme-medium hover:bg-slate-50 border border-slate-200/90 shadow-xs'
             }`}
           >
             All
@@ -91,7 +91,7 @@ export default function Authors() {
                     ? 'bg-slate-50 text-slate-300 border border-slate-100 cursor-not-allowed'
                     : selectedLetter === letter 
                       ? 'bg-theme-deep text-white shadow-md cursor-pointer' 
-                      : 'bg-white text-theme-medium hover:bg-theme-light/30 border border-slate-200 cursor-pointer'
+                      : 'bg-white text-theme-medium hover:bg-slate-50 border border-slate-200/90 shadow-xs cursor-pointer'
                 }`}
               >
                 {letter}
@@ -108,7 +108,7 @@ export default function Authors() {
               <div 
                 key={person.id} 
                 onClick={() => handlePersonClick(person)}
-                className="bg-slate-50 rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group"
+                className="bg-white rounded-2xl shadow-[0_4px_16px_rgba(10,25,49,0.06)] border border-slate-200/90 p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(10,25,49,0.12)] hover:border-theme-medium/40 transition-all duration-300 group"
               >
                 <div className="w-28 h-28 relative overflow-hidden rounded-full bg-theme-light/50 flex items-center justify-center border-4 border-white shadow-inner group-hover:border-theme-light transition-colors">
                   <span className="text-5xl font-bold text-theme-deep">{person.name_en.charAt(0).toUpperCase()}</span>

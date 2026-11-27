@@ -40,7 +40,7 @@ export default function Publishers() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* HEADER */}
-      <div className="w-full text-center py-16 bg-white rounded-2xl border border-theme-light/30 shadow-md">
+      <div className="w-full text-center py-16 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_rgba(10,25,49,0.06)]">
         <h2 className="text-4xl font-serif font-bold text-theme-darkest mb-4">
           {selectedPublisher ? `Books by ${selectedPublisher.name}` : 'Our Publishers'}
         </h2>
@@ -56,7 +56,7 @@ export default function Publishers() {
               <div 
                 key={pub.id} 
                 onClick={() => handlePublisherClick(pub)}
-                className="bg-white rounded-xl shadow-md border border-theme-light/30 p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group"
+                className="bg-white rounded-2xl shadow-[0_4px_16px_rgba(10,25,49,0.06)] border border-slate-200/90 p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(10,25,49,0.12)] hover:border-theme-medium/40 transition-all duration-300 group"
               >
                 <div className="w-24 h-24 relative overflow-hidden rounded-full bg-theme-bg flex items-center justify-center p-2 border border-theme-light/30 group-hover:border-theme-medium transition-colors">
                   {pub.logo_url ? (

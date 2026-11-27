@@ -93,7 +93,7 @@ export default function RequestBook() {
       className="min-h-[70vh] flex items-center justify-center px-4"
     >
       <div className="w-full max-w-2xl relative">
-        <div className="bg-white/90 backdrop-blur-xl border border-theme-light/30 p-8 md:p-12 rounded-3xl shadow-xl relative overflow-hidden">
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 p-8 md:p-12 rounded-3xl shadow-[0_8px_32px_rgba(10,25,49,0.08)] relative overflow-hidden">
           
           <div className="absolute -top-32 -right-32 w-64 h-64 bg-theme-light/30 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-theme-medium/10 rounded-full blur-3xl pointer-events-none"></div>

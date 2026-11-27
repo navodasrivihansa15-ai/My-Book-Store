@@ -5,7 +5,7 @@
   --color-theme-light: #B3CFE5;
   --color-theme-medium: #4A7FA7;
   --color-theme-deep: #1A3D63;
-  --color-theme-bg: #F6FAFD;
+  --color-theme-bg: #edf3f8;
   
   --font-serif: "Playfair Display", serif;
   --font-sans: "Inter", sans-serif;
@@ -13,7 +13,26 @@
 }
 
 body {
-  @apply bg-theme-bg text-theme-darkest font-sans;
+  background-color: var(--color-theme-bg, #edf3f8) !important;
+  color: #0A1931;
+  font-family: var(--font-sans);
+}
+
+/* Elevated, softly highlighted UI tiles & menus */
+.menu-tile,
+.card-tile {
+  background-color: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 4px 18px rgba(10, 25, 49, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-tile:hover,
+.card-tile:hover {
+  background-color: #ffffff;
+  border-color: rgba(74, 127, 167, 0.4);
+  box-shadow: 0 8px 24px rgba(10, 25, 49, 0.1);
+  transform: translateY(-1px);
 }
 
 .custom-scrollbar::-webkit-scrollbar {

@@ -17,7 +17,7 @@ export default function BookCard({ book, addToCart }) {
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className="bg-slate-50 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:shadow-theme-medium/20 transition-all duration-300 border border-slate-200 flex flex-col w-full h-full snap-start"
+      className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_16px_rgba(10,25,49,0.06)] hover:shadow-[0_12px_28px_rgba(10,25,49,0.12)] hover:border-theme-medium/50 transition-all duration-300 border border-slate-200/90 flex flex-col w-full h-full snap-start"
     >
       <Link to={`/book/${book.id}`} className="relative overflow-hidden aspect-[2/3] w-full block bg-theme-bg group">
         <img 
@@ -51,7 +51,7 @@ export default function BookCard({ book, addToCart }) {
         )}
       </Link>
       
-      <div className="p-3 md:p-5 flex flex-col flex-grow bg-slate-50 relative z-20">
+      <div className="p-3 md:p-5 flex flex-col flex-grow bg-white relative z-20">
         <Link to={`/book/${book.id}`}>
           <h2 className="text-sm md:text-base font-bold text-theme-darkest line-clamp-2 min-h-[2.5rem] md:min-h-[3rem] hover:text-theme-medium transition-colors">
             {book.title}

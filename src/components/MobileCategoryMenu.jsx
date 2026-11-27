@@ -27,14 +27,15 @@ export default function MobileCategoryMenu({ isOpen, setIsOpen, categories }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain flex flex-col">
+        <div className="flex-1 overflow-y-auto overscroll-contain flex flex-col p-3 gap-2 bg-slate-50/70">
           {/* All Books */}
           <Link 
             to="/?category=All"
             onClick={() => setIsOpen(false)} 
-            className="py-4 px-6 border-b border-gray-100 text-gray-800 font-bold hover:bg-gray-50"
+            className="py-3 px-4 bg-white rounded-xl border border-slate-200/90 text-gray-800 font-bold hover:bg-slate-50 transition-colors shadow-xs flex items-center justify-between"
           >
-            All Books
+            <span>All Books</span>
+            <span className="text-xs text-gray-400 font-normal">Browse All</span>
           </Link>
 
           {/* Categories Rendering */}
@@ -48,9 +49,10 @@ export default function MobileCategoryMenu({ isOpen, setIsOpen, categories }) {
                 key={cat.id || cat.name} 
                 to={`/?category=${encodeURIComponent(cat.name)}`} 
                 onClick={() => setIsOpen(false)}
-                className="py-4 px-6 border-b border-gray-100 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+                className="py-3 px-4 bg-white rounded-xl border border-slate-200/80 text-gray-700 font-semibold hover:bg-slate-50 hover:text-theme-deep transition-colors shadow-xs flex items-center justify-between text-xs"
               >
-                {cat.name}
+                <span>{cat.name}</span>
+                <span className="text-xs text-gray-300">›</span>
               </Link>
             ))
           )}

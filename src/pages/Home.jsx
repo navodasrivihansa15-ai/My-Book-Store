@@ -117,18 +117,18 @@ export default function Home() {
       
       {/* LEFT SIDEBAR */}
       <aside className="hidden md:block w-64 flex-shrink-0 z-10">
-        <div className="sticky top-40 bg-theme-bg/60 backdrop-blur-lg border-r border-theme-light/30 shadow-[4px_0_24px_rgba(0,0,0,0.02)] h-[calc(100vh-10rem)] overflow-y-auto scrollbar-hide p-6 rounded-2xl text-theme-darkest">
-          <h3 className="font-bold tracking-tight mb-4 flex items-center gap-2">
-            <LayoutGrid size={18} className="text-theme-medium" />
+        <div className="sticky top-40 bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_4px_24px_rgba(10,25,49,0.06)] h-[calc(100vh-10rem)] overflow-y-auto scrollbar-hide p-5 rounded-2xl text-theme-darkest">
+          <h3 className="font-bold tracking-wider mb-4 flex items-center gap-2 text-theme-deep text-xs uppercase">
+            <LayoutGrid size={16} className="text-theme-medium" />
             Categories
           </h3>
           <div className="flex flex-col gap-1.5">
             <button
               onClick={() => handleCategoryClick('All')}
-              className={`text-left px-4 py-2.5 text-sm font-semibold hover:bg-theme-medium/20 hover:backdrop-blur-sm rounded-xl transition-all cursor-pointer ${
+              className={`text-left px-3.5 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 selectedCategory === 'All' 
-                  ? 'bg-theme-medium/20 backdrop-blur-sm text-theme-deep shadow-sm border border-theme-medium/20' 
-                  : 'text-theme-darkest/70 hover:text-theme-deep border border-transparent'
+                  ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/25 border border-theme-deep' 
+                  : 'bg-slate-50/90 hover:bg-slate-100 text-slate-700 border border-slate-200/80 hover:border-slate-300'
               }`}
             >
               All Books
@@ -137,10 +137,10 @@ export default function Home() {
               <button
                 key={cat}
                 onClick={() => handleCategoryClick(cat)}
-                className={`text-left px-4 py-2.5 text-sm font-semibold hover:bg-theme-medium/20 hover:backdrop-blur-sm rounded-xl transition-all cursor-pointer ${
+                className={`text-left px-3.5 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                   selectedCategory === cat 
-                    ? 'bg-theme-medium/20 backdrop-blur-sm text-theme-deep shadow-sm border border-theme-medium/20' 
-                    : 'text-theme-darkest/70 hover:text-theme-deep border border-transparent'
+                    ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/25 border border-theme-deep' 
+                    : 'bg-slate-50/90 hover:bg-slate-100 text-slate-700 border border-slate-200/80 hover:border-slate-300'
                 }`}
               >
                 {cat}
@@ -223,7 +223,7 @@ export default function Home() {
                         <Link 
                           to={`/${person.role === 'Translator' ? 'translator' : 'author'}/${encodeURIComponent(person.name_en)}`}
                           key={person.id} 
-                          className="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-row items-center gap-4 cursor-pointer hover:shadow-md transition-all duration-300 group"
+                          className="bg-white rounded-2xl shadow-[0_4px_16px_rgba(10,25,49,0.06)] border border-slate-200/90 p-3.5 flex flex-row items-center gap-4 cursor-pointer hover:shadow-[0_8px_24px_rgba(10,25,49,0.1)] hover:border-theme-medium/40 transition-all duration-300 group"
                         >
                           <div className="w-12 h-12 shrink-0 relative overflow-hidden rounded-full bg-theme-light/30 flex items-center justify-center border-2 border-white shadow-inner group-hover:border-theme-light transition-colors">
                             <span className="text-xl font-bold text-theme-deep">{person.name_en.charAt(0).toUpperCase()}</span>
@@ -250,7 +250,7 @@ export default function Home() {
                         <Link 
                           to={`/publishers/${encodeURIComponent(pub.name)}`}
                           key={pub.id} 
-                          className="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-row items-center gap-4 cursor-pointer hover:shadow-md transition-all duration-300 group"
+                          className="bg-white rounded-2xl shadow-[0_4px_16px_rgba(10,25,49,0.06)] border border-slate-200/90 p-3.5 flex flex-row items-center gap-4 cursor-pointer hover:shadow-[0_8px_24px_rgba(10,25,49,0.1)] hover:border-theme-medium/40 transition-all duration-300 group"
                         >
                           <div className="w-12 h-12 shrink-0 relative overflow-hidden rounded-full bg-slate-100 flex items-center justify-center border-2 border-white shadow-inner group-hover:border-slate-300 transition-colors">
                             <span className="text-xl font-bold text-slate-600">{pub.name.charAt(0).toUpperCase()}</span>
