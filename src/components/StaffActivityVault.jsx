@@ -1246,7 +1246,7 @@ export default function StaffActivityVault({ currentUser }) {
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-2">
-                  {['ALL', 'ORDERS', 'POS', 'INVENTORY', 'ADMIN', 'AUTH'].map((cat) => (
+                  {['ALL', 'ORDERS', 'POS', 'INVENTORY', 'ADMIN', 'AUTH', 'HOTLINE'].map((cat) => (
                     <button
                       key={cat}
                       type="button"
@@ -1255,7 +1255,7 @@ export default function StaffActivityVault({ currentUser }) {
                         selectedCategory === cat ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 border border-gray-200'
                       }`}
                     >
-                      {cat === 'ALL' ? 'All Categories' : cat}
+                      {cat === 'ALL' ? 'All Categories' : cat === 'HOTLINE' ? '📞 Hotline' : cat}
                     </button>
                   ))}
                 </div>
@@ -1294,7 +1294,11 @@ export default function StaffActivityVault({ currentUser }) {
                           </span>
                         </td>
                         <td className="p-3.5">
-                          <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                            (log.category || 'ADMIN') === 'HOTLINE'
+                              ? 'bg-indigo-100 text-indigo-800'
+                              : 'bg-gray-100 text-gray-700'
+                          }`}>
                             {log.category || 'ADMIN'}
                           </span>
                         </td>

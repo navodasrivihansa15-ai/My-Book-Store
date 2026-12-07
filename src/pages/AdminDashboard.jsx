@@ -11,6 +11,7 @@ import StoreCopyPrint from '../components/StoreCopyPrint';
 import { printReceipt } from '../utils/electronBridge';
 import StaffMobilePwaManager from '../components/StaffMobilePwaManager';
 import StaffActivityVault from '../components/StaffActivityVault';
+import AdminHotlineCenter from '../components/AdminHotlineCenter';
 import { logStaffAction } from '../utils/staffActivityTracker';
 
 export default function AdminDashboard() {
@@ -57,6 +58,11 @@ export default function AdminDashboard() {
               <ShieldCheck size={16} /> Staff Vault
             </button>
           )}
+          {['OWNER', 'ADMIN', 'STAFF'].includes(userRole) && (
+            <button onClick={() => setActiveTab('hotline')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'hotline' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
+              📞 Hotline & Voice Box
+            </button>
+          )}
           <button onClick={() => setActiveTab('banners')} className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shrink-0 ${activeTab === 'banners' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'bg-white border border-slate-200/90 text-slate-700 shadow-xs hover:border-slate-300'}`}>
             <ImageIcon size={16} /> Banners
           </button>
@@ -94,6 +100,11 @@ export default function AdminDashboard() {
               <ShieldCheck size={18} /> Staff Vault
             </button>
           )}
+          {['OWNER', 'ADMIN', 'STAFF'].includes(userRole) && (
+            <button onClick={() => setActiveTab('hotline')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'hotline' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
+              📞 Hotline & Voice Box
+            </button>
+          )}
           <button onClick={() => setActiveTab('banners')} className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${activeTab === 'banners' ? 'bg-theme-deep text-white shadow-md shadow-theme-deep/20' : 'text-slate-600 hover:text-theme-deep hover:bg-slate-100/80'}`}>
             <ImageIcon size={18} /> Banners
           </button>
@@ -121,6 +132,11 @@ export default function AdminDashboard() {
         {activeTab === 'vault' && userRole === 'OWNER' && (
           <motion.div key="vault" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="no-print">
             <StaffActivityVault currentUser={currentUser} />
+          </motion.div>
+        )}
+        {activeTab === 'hotline' && ['OWNER', 'ADMIN', 'STAFF'].includes(userRole) && (
+          <motion.div key="hotline" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="no-print">
+            <AdminHotlineCenter currentUser={currentUser} />
           </motion.div>
         )}
       </AnimatePresence>

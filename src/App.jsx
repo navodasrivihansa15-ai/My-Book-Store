@@ -23,9 +23,11 @@ import POS from './pages/POS';
 import Scanner from './pages/Scanner';
 import AdminUsers from './pages/AdminUsers';
 import RequestBook from './pages/RequestBook';
+import PublicVoicemail from './pages/PublicVoicemail';
 import AdminRoute from './components/AdminRoute';
 import GlobalBuyNowModal from './components/GlobalBuyNowModal';
 import StaffActivityVault from './components/StaffActivityVault';
+import WebHotlineWidget from './components/WebHotlineWidget';
 import { useAuth } from './context/AuthContext';
 import { initGlobalSessionLifecycle } from './utils/staffActivityTracker';
 
@@ -69,6 +71,7 @@ function AnimatedRoutes() {
         <Route path="/admin/vault" element={<AdminRoute allowedRoles={['OWNER']}><StaffActivityVaultRoute /></AdminRoute>} />
         <Route path="/explore" element={<MobileExplore />} />
         <Route path="/request-book" element={<RequestBook />} />
+        <Route path="/voicemail" element={<PublicVoicemail />} />
       </Routes>
     </AnimatePresence>
   );
@@ -110,6 +113,7 @@ function App() {
     <SmartRouter>
       <ScrollToTop />
       <AppLayout />
+      <WebHotlineWidget currentUser={currentUser} />
       <GlobalBuyNowModal />
     </SmartRouter>
   );

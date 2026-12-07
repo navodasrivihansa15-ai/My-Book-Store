@@ -206,6 +206,13 @@ export const logStaffAction = (actionType, description, metadata = {}, explicitU
         s.orders_shipped_count = (s.orders_shipped_count || 0) + 1;
         s.admin_actions_count = (s.admin_actions_count || 0) + 1;
         break;
+      case 'HOTLINE_CALL_ANSWERED':
+      case 'HOTLINE_ACTION_LOGGED':
+      case 'HOTLINE_VOICEMAIL_RESOLVED':
+      case 'CALL_AGENT_ROLE_UPDATED':
+        category = 'HOTLINE';
+        s.admin_actions_count = (s.admin_actions_count || 0) + 1;
+        break;
       default:
         category = metadata.category || 'INVENTORY';
         s.inventory_edits_count = (s.inventory_edits_count || 0) + 1;

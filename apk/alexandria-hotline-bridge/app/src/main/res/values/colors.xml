@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="royal_blue">#1D4ED8</color>
+    <color name="royal_blue_dark">#1E3A8A</color>
+    <color name="royal_indigo">#4338CA</color>
+    <color name="canvas_bg">#F8FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="status_online">#059669</color>
+    <color name="status_danger">#DC2626</color>
+    <color name="white">#FFFFFF</color>
+</resources>
